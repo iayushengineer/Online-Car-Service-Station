@@ -1,0 +1,61 @@
+# Car Service - Frontend + Backend + MySQL
+#
+# - Frontend: http://localhost:3000
+# - Backend API: http://localhost:8080
+# - MySQL: only inside Docker (backend uses hostname "db")
+
+services: 
+  db:
+    image: mysql:8.0
+    container_name: car-service-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: cdac
+      MYSQL_USER: cdac
+      MYSQL_PASSWORD: SleepTime00@
+      MYSQL_ROOT_PASSWORD: SleepTime00@
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: >
+      --default-authentication-plugin=mysql_native_password
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"   
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pSleepTime00@"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+
+  backend:
+    build: ./car-service-backend
+    image: car-service-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: cdac
+      DB_USERNAME: cdac
+      DB_PASSWORD: SleepTime00@
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./car-service-frontend
+      args:
+        REACT_APP_API_URL: http://localhost:8080
+    image: car-service-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:

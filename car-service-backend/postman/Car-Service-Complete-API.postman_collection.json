@@ -1,0 +1,797 @@
+{
+	"info": {
+		"_postman_id": "car-service-complete-api",
+		"name": "Car Service Station - Complete API",
+		"description": "Comprehensive API collection for Car Service Station Backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Admin Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('admin_token', response.data.token);",
+									"    pm.test('Admin login successful', function () {",
+									"        pm.expect(response.data.token).to.not.be.undefined;",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"{{admin_email}}\",\n    \"password\": \"{{admin_password}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					}
+				},
+				{
+					"name": "Customer Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('customer_token', response.data.token);",
+									"    pm.environment.set('customer_id', response.data.userId);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"{{customer_email}}\",\n    \"password\": \"{{customer_password}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					}
+				},
+				{
+					"name": "Customer Signup",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"firstName\": \"New\",\n    \"lastName\": \"Customer\",\n    \"email\": \"newcustomer@example.com\",\n    \"password\": \"password123\",\n    \"contact\": \"9876543210\",\n    \"address\": \"123 Main St\",\n    \"birthDate\": \"1990-01-01\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/signup/customer",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"signup",
+								"customer"
+							]
+						}
+					}
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"{{customer_email}}\",\n    \"password\": \"newPassword123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/changePassword",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"changePassword"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Public Endpoints",
+			"item": [
+				{
+					"name": "Get All Service Packages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/servicepackage/list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"servicepackage",
+								"list"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Active Service Packages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/servicepackages/active",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"servicepackages",
+								"active"
+							]
+						}
+					}
+				},
+				{
+					"name": "Search Service Packages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/servicepackages/search?name=Premium",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"servicepackages",
+								"search"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "Premium"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Admin Endpoints",
+			"item": [
+				{
+					"name": "Get Dashboard Stats",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/admin/dashboard",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"dashboard"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Users (Admins)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/admin/list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"list"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Vendor",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Best Vendor\",\n    \"email\": \"vendor@carservice.com\",\n    \"password\": \"vendor123\",\n    \"contact\": \"1122334455\",\n    \"address\": \"Vendor Address\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/admin/vendor/signup",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"vendor",
+								"signup"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Service Package",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"packageName\": \"Ultimate Package\",\n    \"packageDescription\": \"All inclusive\",\n    \"packagePrice\": 5000.0,\n    \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/servicepackages/create",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"servicepackages",
+								"create"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Package Stats",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{admin_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/servicepackages/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"servicepackages",
+								"stats"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Customer Endpoints",
+			"item": [
+				{
+					"name": "Get Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{customer_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/customer/profile/{{customer_email}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"customer",
+								"profile",
+								"{{customer_email}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Dashboard",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{customer_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/customer/dashboard/{{customer_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"customer",
+								"dashboard",
+								"{{customer_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Submit Feedback",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{customer_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": {{customer_id}},\n    \"feedbackMessage\": \"Great service!\",\n    \"rating\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/feedback/add",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"feedback",
+								"add"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Service Requests",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{customer_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/customer/service-requests/{{customer_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"customer",
+								"service-requests",
+								"{{customer_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Vendor Endpoints",
+			"item": [
+				{
+					"name": "Get Vendor Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{vendor_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/vendor/profile/{{vendor_email}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"vendor",
+								"profile",
+								"{{vendor_email}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "List All Vendors",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/vendor/list",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"vendor",
+								"list"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Services By Vendor",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{vendor_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/vendor/services/{{vendor_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"vendor",
+								"services",
+								"{{vendor_id}}"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Employee Endpoints",
+			"item": [
+				{
+					"name": "Get Employee Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employee_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/employee/profile/{{employee_email}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"employee",
+								"profile",
+								"{{employee_email}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Customer List",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employee_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/employee/customerlist",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"employee",
+								"customerlist"
+							]
+						}
+					}
+				},
+				{
+					"name": "Add Service Request",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employee_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"vehicle_reg_no\": \"MH12AB1234\",\n    \"vehicle_type\": \"Sedan\",\n    \"vehicle_brand\": \"Toyota\",\n    \"vehicle_model\": \"Corolla\",\n    \"delivery_type\": \"DROP_OFF\",\n    \"package_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/employee/addService/{{customer_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"employee",
+								"addService",
+								"{{customer_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Invoice",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employee_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"product_charges\": 150.0,\n    \"labour_charges\": 500.0,\n    \"discount\": 50.0,\n    \"total\": 3000.0,\n    \"out_date\": \"2024-02-28\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/employee/service/createInvoice/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"employee",
+								"service",
+								"createInvoice",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Employee Dashboard",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employee_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/employee/dashboard/{{employee_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"employee",
+								"dashboard",
+								"{{employee_id}}"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "admin_email",
+			"value": "admin@carservice.com"
+		},
+		{
+			"key": "admin_password",
+			"value": "admin123"
+		},
+		{
+			"key": "customer_email",
+			"value": "customer@carservice.com"
+		},
+		{
+			"key": "customer_password",
+			"value": "customer123"
+		},
+		{
+			"key": "vendor_email",
+			"value": "vendor@carservice.com"
+		},
+		{
+			"key": "employee_email",
+			"value": "employee@carservice.com"
+		},
+		{
+			"key": "admin_token",
+			"value": ""
+		},
+		{
+			"key": "customer_token",
+			"value": ""
+		},
+		{
+			"key": "vendor_token",
+			"value": ""
+		},
+		{
+			"key": "employee_token",
+			"value": ""
+		},
+		{
+			"key": "customer_id",
+			"value": "1"
+		},
+		{
+			"key": "vendor_id",
+			"value": "1"
+		},
+		{
+			"key": "employee_id",
+			"value": "1"
+		}
+	]
+}

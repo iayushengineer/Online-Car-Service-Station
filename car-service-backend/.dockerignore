@@ -1,0 +1,11 @@
+target/
+*.log
+.git
+.gitignore
+.metadata
+*.iml
+.idea
+.DS_Store
+postman/
+README.md
+*.bat
